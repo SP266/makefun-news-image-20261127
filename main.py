@@ -192,11 +192,11 @@ def draw_card(index,story):
         rect(x+width-102+k*18,y+29,8,28 if k%2==0 else 16,detail)
     rect(x+width-102,y+66,79,2,(63,86,121))
     title_x=x+118
-    max_headline=16 if width < 600 else 65
+    max_headline=(width-224)//14
     for n,line in enumerate(wrap(headline,max_headline)):
         draw_text(line,title_x,y+26+n*24,2,WHITE,True)
     rect(x+24,y+107,width-48,1,(63,86,121))
-    max_summary=57 if width < 600 else 112
+    max_summary=(width-48)//7
     for n,line in enumerate(wrap(summary.upper().replace(';',','),max_summary)):
         draw_text(line,x+25,y+126+n*15,1,(194,207,226))
     rect(x+24,y+card_h-14,68+index*8,3,accent)
