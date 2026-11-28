@@ -183,8 +183,8 @@ def draw_card(index,story):
         x,y,width=lefts[index%2],tops[index//2],card_w
     rect(x+6,y+7,width,card_h,INK)
     rect(x,y,width,card_h,PANEL)
-    rect(x,y,width,4,accent)
-    rect(x,y+4,4,card_h-4,accent)
+    rect(x,y,width,5,accent)
+    rect(x,y+5,5,card_h-5,accent)
     number='%02d' % (index+1)
     draw_text(number,x+23,y+22,4,accent,True)
     # Abstract bars add movement without illustrative or cartoon imagery.
@@ -199,7 +199,7 @@ def draw_card(index,story):
     max_summary=(width-48)//7
     for n,line in enumerate(wrap(summary.upper().replace(';',','),max_summary)):
         draw_text(line,x+25,y+126+n*15,1,(194,207,226))
-    rect(x+24,y+card_h-14,68+index*8,3,accent)
+    rect(x+24,y+card_h-14,72+index*10,3,accent)
 
 for i,story in enumerate(stories):
     draw_card(i,story)
